@@ -1,0 +1,11 @@
+when:
+  - event: push
+  - event: pull_request
+
+steps:
+  test:
+    image: golang:1.24
+    commands:
+      - go vet ./...
+      - go test -race -v ./...
+      - go build -o cgbs .

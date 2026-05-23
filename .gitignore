@@ -1,0 +1,24 @@
+# Go build artifacts
+/CorrectGopherBatteryStaple
+/cgbs
+*.exe
+*.test
+*.out
+*.prof
+
+# Go module / build caches (only relevant if vendored locally)
+/vendor/
+
+# Coverage
+coverage.out
+coverage.html
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Per-operator Claude Code state
+.claude/
