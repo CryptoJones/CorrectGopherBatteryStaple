@@ -30,8 +30,13 @@ as **fast** as your CPU and disk will allow.
 
 Entropy comes from `crypto/rand` (the OS CSPRNG — `getrandom(2)` on
 Linux), drawn in large blocks once per worker rather than syscall-per-word.
-The word source is the [EFF Long Wordlist](https://www.eff.org/dice) —
-7776 hand-curated, unambiguous English words, ~12.92 bits of entropy each.
+The word source is a lightly-modified copy of the
+[EFF Long Wordlist](https://www.eff.org/dice) — 7772 hand-curated,
+unambiguous English words, ~12.92 bits of entropy each. (The bundled
+copy strips the four hyphenated entries `drop-down`, `felt-tip`,
+`t-shirt`, `yo-yo` from the upstream 7776-word list so that
+default-separator output parses unambiguously when consumers split on
+`-`. See "Wordlist attribution" below.)
 
 | N words | Entropy (bits) | Roughly comparable to |
 |---|---|---|
@@ -176,16 +181,29 @@ Use this when the passphrase needs to be:
 
 ## Wordlist attribution
 
-The bundled wordlist is the [EFF Long Wordlist](https://www.eff.org/dice)
-by the Electronic Frontier Foundation, licensed CC BY 3.0.
+The bundled wordlist is a modified version of the
+[EFF Long Wordlist](https://www.eff.org/dice) by the Electronic
+Frontier Foundation, licensed CC BY 3.0.
 
 Source file: [eff_large_wordlist.txt](https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt).
 
-The original file has each line in `<dice-roll>\t<word>` format; the
-bundled copy in this repo has the dice-roll prefix already stripped.
+**Modifications from the upstream file:**
+
+1. The original file has each line in `<dice-roll>\t<word>` format; the
+   bundled copy in this repo has the dice-roll prefix stripped.
+2. The four hyphenated entries — `drop-down`, `felt-tip`, `t-shirt`,
+   `yo-yo` — have been removed, taking the list from 7776 entries down
+   to 7772. This makes default-separator (`-`) output round-trip
+   cleanly through a `split('-')` parser. The entropy delta is
+   negligible: 4 words × log₂(7772) ≈ 51.699 bits vs the upstream
+   51.700 bits.
+
+The same modification notice is reproduced as a header comment block
+at the top of `eff_large_wordlist.txt` in this repo.
 
 To redistribute or fork: the EFF wordlist must be re-attributed under
-CC BY 3.0; the rest of this project is Apache 2.0.
+CC BY 3.0 with modifications marked; the rest of this project is
+Apache 2.0.
 
 ## License
 

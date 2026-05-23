@@ -11,8 +11,21 @@ import (
 
 func TestLoadDefaultWordlist_Size(t *testing.T) {
 	w := LoadDefaultWordlist()
-	if len(w) != 7776 {
-		t.Fatalf("expected 7776 words in bundled EFF list, got %d", len(w))
+	// 7776 in the upstream EFF list minus the 4 hyphenated entries
+	// (drop-down, felt-tip, t-shirt, yo-yo) we strip in the bundled
+	// copy. See the header of eff_large_wordlist.txt.
+	if len(w) != 7772 {
+		t.Fatalf("expected 7772 words in bundled (modified) EFF list, got %d", len(w))
+	}
+}
+
+func TestLoadDefaultWordlist_NoHyphens(t *testing.T) {
+	for i, w := range LoadDefaultWordlist() {
+		for _, r := range w {
+			if r == '-' {
+				t.Fatalf("hyphen in bundled wordlist at index %d: %q", i, w)
+			}
+		}
 	}
 }
 

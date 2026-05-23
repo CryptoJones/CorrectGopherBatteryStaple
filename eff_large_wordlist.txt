@@ -1,3 +1,11 @@
+# EFF Long Wordlist, modified version.
+# Source:  https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt
+# License: CC BY 3.0 (Electronic Frontier Foundation)
+# Modifications: 4 hyphenated entries removed (drop-down, felt-tip,
+#                t-shirt, yo-yo) so default-separator passphrases
+#                parse unambiguously when split on '-'.
+# Original count: 7776 entries. After modification: 7772 entries.
+#
 abacus
 abdomen
 abdominal
@@ -2006,7 +2014,6 @@ drizzly
 drone
 drool
 droop
-drop-down
 dropbox
 dropkick
 droplet
@@ -2525,7 +2532,6 @@ feed
 feel
 feisty
 feline
-felt-tip
 feminine
 feminism
 feminist
@@ -6637,7 +6643,6 @@ synthesis
 synthetic
 syrup
 system
-t-shirt
 tabasco
 tabby
 tableful
@@ -7745,7 +7750,6 @@ yiddish
 yield
 yin
 yippee
-yo-yo
 yodel
 yoga
 yogurt

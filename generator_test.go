@@ -29,11 +29,6 @@ func TestEntropyBits(t *testing.T) {
 	}
 }
 
-// Tests that validate output by splitting on the separator use "|" —
-// not "-" — because the bundled EFF list has 4 hyphenated entries
-// (drop-down, felt-tip, t-shirt, yo-yo) that would make split-on-"-"
-// ambiguous and the tests flaky.
-
 func TestGenerate_CountAndShape(t *testing.T) {
 	words := LoadDefaultWordlist()
 	var buf bytes.Buffer
@@ -41,7 +36,7 @@ func TestGenerate_CountAndShape(t *testing.T) {
 	_, err := Generate(Config{
 		Words:    words,
 		NumWords: 4,
-		Separator: "|",
+		Separator: "-",
 		Count:    n,
 		Workers:  4,
 	}, &buf)
@@ -53,7 +48,7 @@ func TestGenerate_CountAndShape(t *testing.T) {
 		t.Fatalf("got %d lines, want %d", len(lines), n)
 	}
 	for i, line := range lines {
-		parts := strings.Split(line, "|")
+		parts := strings.Split(line, "-")
 		if len(parts) != 4 {
 			t.Fatalf("line %d %q has %d parts, want 4", i, line, len(parts))
 		}
@@ -72,7 +67,7 @@ func TestGenerate_NumWords(t *testing.T) {
 		_, err := Generate(Config{
 			Words:    words,
 			NumWords: n,
-			Separator: "|",
+			Separator: "-",
 			Count:    50,
 			Workers:  2,
 		}, &buf)
@@ -80,7 +75,7 @@ func TestGenerate_NumWords(t *testing.T) {
 			t.Fatalf("n=%d: %v", n, err)
 		}
 		for _, line := range strings.Split(strings.TrimRight(buf.String(), "\n"), "\n") {
-			if got := len(strings.Split(line, "|")); got != n {
+			if got := len(strings.Split(line, "-")); got != n {
 				t.Fatalf("n=%d line %q has %d words", n, line, got)
 			}
 		}
@@ -93,7 +88,7 @@ func TestGenerate_Capitalize(t *testing.T) {
 	_, err := Generate(Config{
 		Words:      words,
 		NumWords:   4,
-		Separator:  "|",
+		Separator:  "-",
 		Capitalize: true,
 		Count:      100,
 		Workers:    2,
@@ -102,7 +97,7 @@ func TestGenerate_Capitalize(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, line := range strings.Split(strings.TrimRight(buf.String(), "\n"), "\n") {
-		for _, w := range strings.Split(line, "|") {
+		for _, w := range strings.Split(line, "-") {
 			if w == "" || (w[0] >= 'a' && w[0] <= 'z') {
 				t.Fatalf("uncapitalized word %q in %q", w, line)
 			}
